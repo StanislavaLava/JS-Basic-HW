@@ -1,0 +1,36 @@
+{
+  "name": "js-basic-hw01",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "lint": "eslint .",
+  "lint:fix": "eslint . --fix",
+  "format": "prettier --write .",
+  "format:check": "prettier --check .",
+  "test": "jest",
+  "test:coverage": "jest --coverage"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StanislavaLava/JS-Basic-HW.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/StanislavaLava/JS-Basic-HW/issues"
+  },
+  "homepage": "https://github.com/StanislavaLava/JS-Basic-HW#readme",
+  "devDependencies": {
+    "@babel/core": "^8.0.1",
+    "@babel/preset-env": "^8.0.2",
+    "babel-jest": "^30.4.1",
+    "eslint": "^10.5.0",
+    "eslint-config-prettier": "^10.1.8",
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1",
+    "prettier": "^3.8.4"
+  }
+}
