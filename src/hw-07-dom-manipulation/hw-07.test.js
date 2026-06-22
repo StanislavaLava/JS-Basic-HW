@@ -28,7 +28,7 @@ describe('Тестирование домашнего задания №7', () =
   // Начальное состояние
   // ==========================================
 
-  test('Тест 1: Отображение элементов при старте', () => {
+  test('Тест 1: При старте ровно 3 параграфа', () => {
     const paragraphs = container.querySelectorAll('p');
     const inputField = document.getElementById('my-input');
     const actionButton = document.getElementById('my-button');
@@ -38,7 +38,7 @@ describe('Тестирование домашнего задания №7', () =
     expect(actionButton).not.toBeNull();
   });
 
-  test('Тест 2: Проверка скрытия кнопки', () => {
+  test('Тест 2: При старте кнопка скрыта', () => {
     expect(button.style.display).toBe('none');
   });
 
@@ -52,7 +52,7 @@ describe('Тестирование домашнего задания №7', () =
     expect(button.style.display).toBe('block');
   });
 
-  test('Тест 4: Скрытие кнопки при очистке поля', () => {
+  test('Тест 4: Кнопка скрывается (none), если введенный текст полностью удален', () => {
     input.value = 'Привет';
     input.dispatchEvent(new Event('input'));
     expect(button.style.display).toBe('block');
@@ -62,7 +62,7 @@ describe('Тестирование домашнего задания №7', () =
     expect(button.style.display).toBe('none');
   });
 
-  test('Тест 5: Игнорирование пробелов', () => {
+  test('Тест 5: Кнопка скрывается (none), если инпут заполнили только пробелами', () => {
     input.value = '     ';
     input.dispatchEvent(new Event('input'));
     expect(button.style.display).toBe('none');
@@ -72,7 +72,7 @@ describe('Тестирование домашнего задания №7', () =
   // Добавление до лимита
   // ==========================================
 
-  test('Тест 6: Создание четвертого параграфа', () => {
+  test('Тест 6: При клике на кнопку количество параграфов увеличивается до 4', () => {
     input.value = 'Тест 4';
     input.dispatchEvent(new Event('input'));
     button.click();
@@ -220,5 +220,15 @@ describe('Тестирование домашнего задания №7', () =
     input.value = 'Следующий текст';
     input.dispatchEvent(new Event('input'));
     expect(button.style.display).toBe('block');
+  });
+
+  test('Тест 17:должен выбрасывать ошибку, если элементы отсутствуют в DOM', () => {
+    // Полностью очищаем разметку страницы
+    document.body.innerHTML = '';
+
+    // Проверяем, что вызов функции приведёт к исключению
+    expect(() => {
+      initApp();
+    }).toThrow('hw-07: Missing DOM elements.');
   });
 });

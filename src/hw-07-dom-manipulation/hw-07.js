@@ -1,4 +1,4 @@
-function initApp() {
+export function initApp() {
   const input = document.getElementById('my-input');
   const button = document.getElementById('my-button');
   const container = document.getElementById('paragraphs-container');
@@ -35,11 +35,3 @@ function initApp() {
     }
   });
 }
-
-// Запуск в браузере
-if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', initApp);
-}
-
-// Экспорт для Jest
-export { initApp };
