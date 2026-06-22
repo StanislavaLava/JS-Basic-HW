@@ -16,6 +16,7 @@ export default [
         test: 'readonly',
         expect: 'readonly',
         beforeEach: 'readonly',
+        Event: 'readonly',
       },
     },
     rules: {
